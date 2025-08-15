@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pure Home Gadgets – Amazon Affiliate Gallery</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --text:#111; --muted:#666; --brand:#ff9900; --card:#ffffff; --shadow:0 6px 20px rgba(0,0,0,.08);
+      --radius:18px; --ring:#e6e8ef;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+
+    header{background:#111;color:#fff;position:sticky;top:0;z-index:10}
+    .nav{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}
+
+    .container{max-width:1200px;margin:0 auto;padding:18px 20px}
+
+    .searchbar{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--ring);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+    .searchbar input[type="search"]{flex:1;border:none;outline:none;font:inherit}
+    .note{color:var(--muted);font-size:12px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}
+
+    .card{position:relative;background:var(--card);border:1px solid var(--ring);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+    .card a{display:flex;flex-direction:column;height:100%}
+    .card img{aspect-ratio:4/3;object-fit:cover;background:#f2f2f2}
+    .card .info{padding:12px 12px 14px;display:grid;gap:6px}
+    .title{font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .price{font-weight:900;color:#e63946}
+    .visit{margin-top:auto;display:inline-block;background:var(--brand);color:#111;text-align:center;padding:10px 12px;border-radius:12px;font-weight:800}
+
+    .empty{padding:16px;border:1px dashed var(--ring);border-radius:14px;text-align:center;background:#fff}
+
+    footer{border-top:1px solid var(--ring);background:#fff;margin-top:28px}
+    footer .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#0b1220;--text:#e5e7eb;--muted:#9ca3af;--card:#0e162a;--ring:#202a41;--shadow:0 8px 22px rgba(0,0,0,.35)}
+      .visit{color:#0b1220}
+    }
+  
+ 
+
+  
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">🏠 PURE HOME GADGETS ALL BEST SELLERS IN ONE PLACE</div>
+      <div class="note">Affiliate gallery — clicks go to Amazon</div>
+    </div>
+  </header>
+
+
+  <main class="container">
+    <div class="searchbar" role="search">
+      <span aria-hidden="true">🔎</span>
+      <input id="q" type="search" placeholder="Search products (title only)…" aria-label="Search products" />
+      <span class="note" id="count">0 items</span>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+
+    <p class="note" style="margin-top:10px">Disclosure: As an Amazon Associate I earn from qualifying purchases.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Pure Home Gadgets</div>
+      <div class="note">Built for quick linking — no cart, no checkout.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ============ EDIT YOUR ITEMS HERE ============
+    // Replace IMG, TITLE, PRICE, and URL with your Amazon affiliate links (ensure they include your tag or use tagged amzn.to)
+    const ITEMS = [
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNjA0MTY5ODUuanBn',  title:'Floor Scrub Brush 2 in 1',  price:'$17.99',  url:'https://amzn.to/3HniitT'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTk1MzI4OTQud2VicA',  title:'iPhone charger fast charging 10FT USB-C',  price:'$24.90', url:'https://amzn.to/4mkiRnu'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTk0MzkwODcuanBn',  title:'Voice Magic Remote for LG OLED/QNED (replacement)',  price:'$19.98',  url:'https://amzn.to/4mlfNaL'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTkyMDk3ODUuanBn',  title:'4-Piece Sheet Set – breathable cooling',  price:'$20.99', url:'https://amzn.to/4mgjwGi'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTg4MzQzNjEuanBn',  title:'BLACK+DECKER “The Classic” Iron',  price:'$30.40',  url:'https://amzn.to/4mbYwk4'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTgyNTE1NTQuanBn',  title:'Cocorrína Premium Reed Diffuser – Lavender Thyme',  price:'$19.99',  url:'https://amzn.to/3HyCPvw'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTc2NjQ1ODQuanBn',  title:'JOYMOOP Mop & Bucket Set with Wringer',  price:'$33.99', url:'https://amzn.to/4miTaUr'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTcxNzkwNTYuanBn',  title:'Mesh Computer Chair with Lumbar Support',  price:'$39.98',  url:'https://amzn.to/3JBoQpe'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTcyMTIwNzMud2VicA',  title:'MHARTK66 Wall Art',  price:'$28.49', url:'https://amzn.to/3HALIEP'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTY4NzI0MzUud2VicA', title:'Gaming Mousepad 31.5 × 11.8 in', price:'$28.49',  url:'https://amzn.to/3HdSOzb'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTY3Mzk0MDMuanBn', title:'32/39/47 in Computer Desk, adjustable feet', price:'$11.99',  url:'https://amzn.to/46U8xOd'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTUzODY0NDAuanBn', title:'GlazieVault Coat Rack Wall Mount – 2 Pack', price:'$19.69', url:'https://amzn.to/3Uy7hc6'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTQ5NDg0NDkuanBn', title:'2025 Portable Wireless Fast Charger – Apple & Android', price:'$17.99', url:'https://amzn.to/41D8AKE'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTIxODcwMzUuanBn', title:'AKCISOT Wall Clock 10" – Silent, Non-Ticking', price:'$13.99',  url:'https://amzn.to/3HqHpMo'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNTM0MzgxMTUuanBlZw', title:'Google Nest Doorbell', price:'$174.27',  url:'https://amzn.to/41a2Ojv'},
+      {img:'https://d1dugnwx5ew6jg.cloudfront.net/pr:small-crop/czM6Ly9jOGtlLXByb2QvNzlkMzZmZWUtNmY4Zi00MTk3LWIyMTQtOWY5ZWZmZDhiZDM2XzE3NTUyNDQyOTU2MjQuanBn', title:'Kasa Indoor Pan Camera', price:'$19.90', url:'https://amzn.to/4mCTOvy'},
+      {img:'https://m.media-amazon.com/images/I/61G5-oBZmzL._AC_UL480_QL65_.jpg', title:'Govee Smart Light Bulbs – Color Changing', price:'$26.99', url:'https://amzn.to/45ueNv3'},
+      {img:'https://m.media-amazon.com/images/I/91MTW21x7pL._AC_SX679_.jpg', title:'OLANLY Bathroom Rug 30×20 – Extra Soft', price:'$8.91',  url:'https://amzn.to/4mf1Pa9'},
+      {img:'https://m.media-amazon.com/images/I/81+BZP2zUHL._AC_SX679_PIbundle-8,TopRight,0,0_SH20_.jpg', title:'Bounty Quick Size Paper Towels, 8 Family Rolls', price:'$24.42', url:'https://www.amazon.com/dp/B07N8R7KQ7?tag=YOURTAG'}
+      
+    ];
+    // ============ RENDER ============
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const count = document.getElementById('count');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function isValidUrl(u){
+      try { new URL(u); return true; } catch { return false; }
+    }
+
+    function createCard(p){
+      if(!isValidUrl(p.url)) return null;
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const a = document.createElement('a');
+      a.href = p.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow sponsored';
+      a.ariaLabel = `View ${p.title} on Amazon`;
+
+      const img = document.createElement('img');
+      img.src = p.img;
+      img.alt = p.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => { img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="%23f2f2f2"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="%23999">Image unavailable</text></svg>'; };
+
+      const info = document.createElement('div');
+      info.className = 'info';
+
+      const title = document.createElement('div');
+      title.className = 'title';
+      title.textContent = p.title;
+
+      const price = document.createElement('div');
+      price.className = 'price';
+      price.textContent = (p.price || '').toString().trim();
+
+      const visit = document.createElement('span');
+      visit.className = 'visit';
+      visit.textContent = 'View on Amazon';
+
+      info.appendChild(title);
+      info.appendChild(price);
+      info.appendChild(visit);
+
+      a.appendChild(img);
+      a.appendChild(info);
+      card.appendChild(a);
+      return card;
+    }
+
+    function render(list){
+      grid.innerHTML = '';
+      if(!list.length){
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No items match your search.';
+        grid.appendChild(empty);
+      } else {
+        list.forEach(p => {
+          const el = createCard(p);
+          if(el) grid.appendChild(el);
+        });
+      }
+      count.textContent = `${list.length} item${list.length!==1?'s':''}`;
+    }
+
+    function filter(){
+      const term = q.value.trim().toLowerCase();
+      const list = ITEMS.filter(p => (p.title || '').toLowerCase().includes(term));
+      render(list);
+    }
+
+    // Debounce input to avoid re-rendering on every keystroke
+    let t = null;
+    q.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(filter, 120);
+    });
+
+    // Init
+    render(ITEMS);
+  </script>
+</body>
+</html>
